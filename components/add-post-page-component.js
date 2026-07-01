@@ -1,3 +1,4 @@
+import { renderHeaderComponent } from "./header-component.js";
 import { renderUploadImageComponent } from "./upload-image-component.js";
 
 export function renderAddPostPageComponent({ appEl, onAddPostClick }) {
@@ -16,9 +17,12 @@ export function renderAddPostPageComponent({ appEl, onAddPostClick }) {
       </div>
     </div>
   `;
-    console.log(appHtml);
 
     appEl.innerHTML = appHtml;
+
+    renderHeaderComponent({
+      element: document.querySelector(".header-container"),
+    });
 
     const uploadImageContainer = appEl.querySelector(".upload-image-container");
     if (uploadImageContainer) {
@@ -27,17 +31,18 @@ export function renderAddPostPageComponent({ appEl, onAddPostClick }) {
         onImageUrlChange(newImageUrl) {
           imageUrl = newImageUrl;
         },
+        imgSize: 500,
       });
     }
 
-  const descEl = document.getElementById("description-input");
-  const addButtEl = document.getElementById("add-button");
-  addButtEl.addEventListener("click", () => {
-    onAddPostClick({
-      description: descEl.value,
-      imageUrl: imageUrl,
+    const descEl = document.getElementById("description-input");
+    const addButtEl = document.getElementById("add-button");
+    addButtEl.addEventListener("click", () => {
+      onAddPostClick({
+        description: descEl.value,
+        imageUrl: imageUrl,
+      });
     });
-  });
   };
 
   render();
