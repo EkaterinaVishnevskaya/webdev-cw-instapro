@@ -64,21 +64,26 @@ export function renderPostsPageComponent({ appEl }) {
   }
 
   for (let likeEl of document.querySelectorAll(".like-button")) {
-    likeEl.addEventListener("click", () => {
+    likeEl.addEventListener("click", async () => {
       if (likeEl.classList.contains("not-liked")) {
-        like({ token: getToken(), postId: likeEl.dataset.postId });
+        let post = await like({ token: getToken(), postId: likeEl.dataset.postId });
+        let index = posts.findIndex((curr) => {return curr.id == post.post.id});
+        posts[index] = post.post;
         likeEl.classList.remove("not-liked");
         likeEl.classList.add("liked");
         likeEl.children[0].src = "./assets/images/like-active.svg";
-        console.log(likeEl.nextSibling);
-        //likeEl.nextSibling.innerHTML = `Нравится: ${parseInt(likeEl.nextSibling.innerHTML.replace(/[^0-9]/g, ""))+1}`
+        let countEl = likeEl.closest(".post-likes").querySelector(".post-likes-text");
+        countEl.innerHTML = `Нравится: <strong>${post.post.likes.length}</strong>`
       } else {
-        dislike({ token: getToken(), postId: likeEl.dataset.postId });
+        let post = await dislike({ token: getToken(), postId: likeEl.dataset.postId });
+        let index = posts.findIndex((curr) => {return curr.id == post.post.id});
+        posts[index] = post.post;
         likeEl.classList.remove("liked");
         likeEl.classList.add("not-liked");
         likeEl.children[0].src = "./assets/images/like-not-active.svg";
-        console.log(likeEl.nextSibling);
-        //likeEl.nextSibling.innerHTML = `Нравится: ${parseInt(likeEl.nextSibling.innerHTML.replace(/[^0-9]/g, ""))-1}`
+        console.log(post);
+        let countEl = likeEl.closest(".post-likes").querySelector(".post-likes-text");
+        countEl.innerHTML = `Нравится: <strong>${post.post.likes.length}</strong>`
       }
     });
   }

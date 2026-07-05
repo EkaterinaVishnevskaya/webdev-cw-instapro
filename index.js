@@ -118,9 +118,9 @@ const renderApp = () => {
   if (page === ADD_POSTS_PAGE) {
     return renderAddPostPageComponent({
       appEl,
-      onAddPostClick({ description, imageUrl }) {
+      onAddPostClick: async({ description, imageUrl }) => {
         // @TODO: реализовать добавление поста в API
-        addPost({
+        await addPost({
           token: getToken(),
           description: description,
           imageUrl: imageUrl,
